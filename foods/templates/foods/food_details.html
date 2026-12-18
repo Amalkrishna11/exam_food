@@ -1,0 +1,35 @@
+
+{% extends 'foods/base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Food Details</h1>
+
+    <h2>{{ food.name }}</h2>
+
+    <p><strong>Category:</strong> {{ food.get_category_display }}</p>
+
+    <p><strong>Description:</strong> {{ food.description }}</p>
+
+    <p><strong>Price:</strong> ₹{{ food.price }}</p>
+
+    <p><strong>Food Type:</strong> {{ food.get_food_type_display }}</p>
+
+    <p>
+        <strong>Availability:</strong>
+        {% if food.availability %}
+            Available
+        {% else %}
+            Not Available
+        {% endif %}
+    </p>
+
+    <a href="{% url 'food_update' food.pk %}">Edit Food</a>
+
+    <a href="{% url 'food_list' %}">Back to Menu</a>
+
+</div>
+
+{% endblock %}

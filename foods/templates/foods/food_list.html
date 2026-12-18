@@ -1,0 +1,54 @@
+
+{% extends 'foods/base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Restaurant Food Menu</h1>
+
+    <a href="{% url 'food_create' %}" class="btn">Add New Food</a>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Food Type</th>
+                <th>Availability</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for food in foods %}
+            <tr>
+                <td>{{ food.name }}</td>
+                <td>{{ food.get_category_display }}</td>
+                <td>{{ food.price }}</td>
+                <td>{{ food.get_food_type_display }}</td>
+
+                <td>
+                    {% if food.availability %}
+                        Available
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{% url 'food_details' food.pk %}">View</a> |
+                    <a href="{% url 'food_update' food.pk %}">Edit</a> |
+                    <a href="{% url 'food_delete' food.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No food items available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
